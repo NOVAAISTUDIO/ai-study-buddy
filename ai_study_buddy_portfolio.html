@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ananth Krishna | AI Study Buddy</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Poppins',sans-serif;background:#0b1120;color:white;overflow-x:hidden}
+
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 10%;background:#020617;position:sticky;top:0;z-index:1000}
+nav h2{color:#60a5fa}
+nav a{color:white;margin-left:20px;text-decoration:none;font-size:14px;opacity:.9}
+
+.hero{height:90vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 10%;background:radial-gradient(circle at top,#1e3a8a,#020617)}
+.hero h1{font-size:60px;margin-bottom:20px}
+.hero p{max-width:700px;margin-bottom:30px;opacity:.9}
+
+.btn{padding:14px 30px;border-radius:8px;background:#3b82f6;border:none;font-size:16px;color:white;cursor:pointer;transition:.3s}
+.btn:hover{background:#2563eb;transform:scale(1.05)}
+
+section{padding:90px 10%}
+section h2{color:#60a5fa;margin-bottom:25px;font-size:34px;text-align:center}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:25px;margin-top:40px}
+.card{background:#111827;padding:30px;border-radius:14px;transition:.4s}
+.card:hover{transform:translateY(-12px) scale(1.03);background:#1f2937}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:30px;text-align:center;margin-top:40px}
+.stat{background:#111827;padding:35px;border-radius:14px}
+.stat h3{font-size:42px;color:#3b82f6}
+
+.timer{text-align:center;margin-top:40px}
+.timer h3{font-size:48px;margin-bottom:20px}
+
+.demo-video{display:flex;justify-content:center;margin-top:40px}
+.demo-video iframe{width:800px;height:450px;border-radius:12px}
+
+.testimonials{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:25px;margin-top:40px}
+.testimonial{background:#111827;padding:25px;border-radius:14px;font-size:14px}
+
+.pitch{max-width:800px;margin:auto;text-align:center;font-size:18px;line-height:1.8}
+
+.contact{text-align:center}
+
+.chatbot{position:fixed;bottom:20px;right:20px;background:#3b82f6;width:60px;height:60px;border-radius:50%;display:flex;justify-content:center;align-items:center;font-size:28px;cursor:pointer;box-shadow:0 0 20px rgba(0,0,0,.5)}
+
+footer{text-align:center;padding:40px;background:#020617;margin-top:40px;font-size:14px;opacity:.8}
+</style>
+</head>
+
+<body>
+<div id="particles-js" style="position:fixed;width:100%;height:100%;z-index:-1"></div>
+
+<nav>
+<h2>AI Study Buddy</h2>
+<div>
+<a href="#about">About</a>
+<a href="#features">Features</a>
+<a href="#demo">Demo</a>
+<a href="#analytics">Analytics</a>
+<a href="#testimonials">Students</a>
+<a href="#pitch">Investors</a>
+<a href="#contact">Contact</a>
+</div>
+</nav>
+
+<section class="hero">
+<h1 data-aos="fade-up">AI Powered Study Buddy</h1>
+<p data-aos="fade-up" data-aos-delay="200">A smart AI mentor designed to help students focus, track progress, and improve exam performance using predictive analytics and personalized learning.</p>
+<button class="btn" data-aos="zoom-in" data-aos-delay="400">Explore Project</button>
+</section>
+
+<section id="about">
+<h2 data-aos="fade-up">About The Project</h2>
+<p style="max-width:800px;margin:auto;text-align:center" data-aos="fade-up" data-aos-delay="200">
+This AI Study Buddy was designed after identifying common student problems like distraction, lack of doubt clarification, and weak academic planning. The system acts like a personal AI mentor guiding every student.
+</p>
+</section>
+
+<section id="features">
+<h2 data-aos="fade-up">Core Features</h2>
+<div class="cards">
+<div class="card" data-aos="fade-up"><h3>Doubt Clarification</h3><p>Students can ask any academic doubt instantly.</p></div>
+<div class="card" data-aos="fade-up" data-aos-delay="100"><h3>Pomodoro Focus</h3><p>AI guided study sessions for better focus.</p></div>
+<div class="card" data-aos="fade-up" data-aos-delay="200"><h3>Personalized Learning</h3><p>AI adapts to student weaknesses.</p></div>
+<div class="card" data-aos="fade-up" data-aos-delay="300"><h3>Automated Grade Tracking</h3><p>Tracks performance and improves study plans.</p></div>
+</div>
+</section>
+
+<section id="demo">
+<h2 data-aos="fade-up">Product Demo</h2>
+<div class="demo-video" data-aos="zoom-in">
+<iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
+</div>
+</section>
+
+<section id="pomodoro">
+<h2 data-aos="fade-up">Pomodoro Study Timer</h2>
+<div class="timer">
+<h3 id="time">25:00</h3>
+<button class="btn" onclick="startTimer()">Start Focus Session</button>
+</div>
+</section>
+
+<section id="analytics">
+<h2 data-aos="fade-up">AI Learning Analytics</h2>
+<canvas id="progressChart" style="max-width:700px;margin:auto"></canvas>
+<div class="stats">
+<div class="stat"><h3>24/7</h3><p>AI Support</p></div>
+<div class="stat"><h3>100%</h3><p>Personalized Learning</p></div>
+<div class="stat"><h3>Weekly</h3><p>Progress Tests</p></div>
+<div class="stat"><h3>AI</h3><p>Smart Study Planning</p></div>
+</div>
+</section>
+
+<section id="testimonials">
+<h2 data-aos="fade-up">Student Feedback</h2>
+<div class="testimonials">
+<div class="testimonial" data-aos="fade-up">"This AI study buddy helped me focus better during exams." – Student</div>
+<div class="testimonial" data-aos="fade-up" data-aos-delay="100">"Pomodoro sessions made studying less stressful." – Class 10 Student</div>
+<div class="testimonial" data-aos="fade-up" data-aos-delay="200">"The progress tracking helped improve my marks." – Student</div>
+</div>
+</section>
+
+<section id="pitch">
+<h2 data-aos="fade-up">Investor Vision</h2>
+<div class="pitch" data-aos="fade-up" data-aos-delay="200">
+Our goal is to build an AI powered academic assistant that helps millions of students worldwide improve their learning efficiency. By combining AI tutoring, predictive analytics, and personalized study systems, this platform can transform modern education.
+</div>
+</section>
+
+<section class="contact" id="contact">
+<h2 data-aos="fade-up">Contact</h2>
+<p>Designed by <b>Ananth Krishna</b></p>
+<br>
+<p>📧 Email: <a href="mailto:ananthkrishna.vr@gmail.com" style="color:#60a5fa">ananthkrishna.vr@gmail.com</a></p>
+<p>💬 WhatsApp: <a href="https://wa.me/919943502689" style="color:#60a5fa">+91 9943502689</a></p>
+<br>
+<button class="btn" onclick="window.location.href='mailto:ananthkrishna.vr@gmail.com'">Contact Me</button>
+</section>
+
+<footer>
+<p>© 2026 Ananth Krishna | AI Study Buddy</p>
+</footer>
+
+<div class="chatbot" onclick="alert('AI Assistant Coming Soon!')">🤖</div>
+
+<script>
+AOS.init();
+
+let time=1500;
+let timer;
+function startTimer(){
+clearInterval(timer);
+timer=setInterval(()=>{
+let m=Math.floor(time/60);
+let s=time%60;
+document.getElementById('time').innerHTML=`${m}:${s<10?'0'+s:s}`;
+time--;
+if(time<0){clearInterval(timer);alert('Session Complete! Take a break.')}} ,1000)}
+
+const ctx=document.getElementById('progressChart');
+new Chart(ctx,{type:'line',data:{labels:['Test1','Test2','Test3','Test4','Test5'],datasets:[{label:'Student Progress',data:[55,65,70,80,92],borderWidth:3}]},options:{responsive:true}});
+
+particlesJS("particles-js",{particles:{number:{value:60},size:{value:3},move:{speed:1},line_linked:{enable:true}},interactivity:{events:{onhover:{enable:true,mode:'repulse'}}}});
+</script>
+
+</body>
+</html>
